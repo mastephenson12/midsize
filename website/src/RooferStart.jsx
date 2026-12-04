@@ -26,7 +26,7 @@ export default function RooferStart() {
       <div className="mt-10 space-y-3">
         <h3 className="mb-4 text-2xl font-bold text-white">Before you choose</h3>
         {[
-          ['Are you selling roofing leads?', 'These services focus on handling inquiries, following up on estimates, and building trust in your business. They do not include a supply of purchased roofing leads.'],
+          ['Do these service packages include new roofing leads?', 'The packages shown here cover inquiry handling, estimate follow-up, and reputation. New lead delivery is a separate scope. Ask Mark about current availability, service areas, qualification criteria, pricing, and replacement terms before purchasing a lead program.'],
           ['Will this replace my office team?', 'We plan the workflow around your team. Your written scope defines what the system can handle, which questions go to a person, and who approves customer messages.'],
           ['Can I keep the software I already use?', 'Tell us which CRM, calendar, and phone system you use. We confirm compatibility and any integration costs before recommending a setup.'],
           ['What happens after I request a review?', 'We discuss your current process and the problem you want to solve. Before paid work starts, you receive a written scope with deliverables, fees, usage limits, responsibilities, and timing.'],
