@@ -115,7 +115,7 @@ const serviceFunnels = {
       ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Keep the scope small, review the results, and refine the process before increasing volume.'],
     ],
     details: [
-      ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, source, duplicates, and invalid submissions.'],
+      ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, lead source and available contact-permission details, duplicates, and invalid submissions.'],
       ['Is the lead exclusive?', 'Exclusivity depends on the source and pilot terms. We will state whether an inquiry is shared or exclusive before you commit.'],
       ['Is a pilot a fit for my company?', 'We will check that the service area, project types, weekly capacity, and follow-up coverage match the pilot. If your team cannot respond reliably yet, more lead volume may not help.'],
       ['Does a lead guarantee a roofing job?', 'No. A lead is an opportunity to contact a homeowner. Your speed to respond, pricing, schedule, estimate, and close process affect whether it becomes a job.'],
