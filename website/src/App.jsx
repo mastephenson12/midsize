@@ -55,6 +55,7 @@ export default function App() {
             {[
               ['Homeowner Tools', '#homeowner-tools'],
               ['Roofer Services', '/roofers'],
+              ['Pay-Per-Lead for Roofers', '/services/pay-per-lead-for-roofers'],
               ['Services & Pricing', '/pricing/'],
               ['Roofing AI Guide', '/guides/ai-receptionist-for-roofing-companies/'],
               ['Free Roofer Resources', '/resources/#contractors'],
@@ -116,6 +117,18 @@ export default function App() {
           <a href="/missed-lead-calculator" className="mt-6 inline-flex rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300">Open the Missed Lead Calculator</a>
           <p className="mt-4 text-sm text-slate-400">Practical AI systems for growing home-service teams, with dedicated services for roofing companies.</p>
           <a href="/services/ai-receptionist-for-roofers" className="mt-5 inline-flex font-bold text-amber-300 underline">Explore after-hours and field-time receptionist services</a>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-900 px-6 py-14">
+        <div className="mx-auto grid max-w-6xl gap-7 rounded-3xl border border-amber-400/25 bg-gradient-to-br from-amber-400/10 to-slate-900 p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">A new way to work with MidSize AI</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Roofing leads, with the rules clear before launch.</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Explore a pay-per-lead pilot built around a defined service area, written lead criteria, available follow-up capacity, and a measured first test. Lead supply can stand on its own; follow-up and automation are optional, separately scoped services.</p>
+            <p className="mt-3 text-sm text-slate-400">No promise of lead volume, booked jobs, or revenue. Review the source, price, and duplicate or invalid lead policy before deciding.</p>
+          </div>
+          <a href="/services/pay-per-lead-for-roofers" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-slate-950 hover:bg-amber-300">Explore Pay-Per-Lead</a>
         </div>
       </section>
 
