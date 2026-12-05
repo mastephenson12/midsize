@@ -101,7 +101,7 @@ const serviceFunnels = {
     description:
       'Start with roofing leads and clear unit economics. Before a pilot begins, agree on the service area, lead definition, price, delivery, and how duplicate or invalid inquiries are handled.',
     canonical: 'https://www.midsizeai.com/services/pay-per-lead-for-roofers',
-    pain: 'You want more roofing opportunities and a clear way to evaluate the cost of each inquiry before committing to a broader marketing program.',
+    pain: 'You want more roofing opportunities and a clear way to evaluate the cost of each inquiry. The pilot also needs a clear service area, jobs you want, and a team that can follow up promptly.'
     promise: 'We map the lead source and terms with you first, then use a small pilot to see whether the inquiries fit your service area, project mix, and follow-up capacity.',
     bullets: [
       'Start with roofing and the service areas your crews can cover',
@@ -112,18 +112,20 @@ const serviceFunnels = {
     workflow: [
       ['Choose one narrow starting point', 'Set the geography, roofing project types, homeowner criteria, and weekly capacity the pilot should serve.'],
       ['Agree on the lead rules', 'Review a sample and document the source, price, what counts as billable, delivery timing, exclusivity, and the process for duplicate or invalid inquiries.'],
-      ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Refine the process from real data before increasing volume.'],
+      ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Keep the scope small, review the results, and refine the process before increasing volume.'],
     ],
     details: [
-      ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, consent/source, duplicates, and invalid submissions.'],
+      ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, source, duplicates, and invalid submissions.'],
       ['Is the lead exclusive?', 'Exclusivity depends on the source and pilot terms. We will state whether an inquiry is shared or exclusive before you commit.'],
+      ['Is a pilot a fit for my company?', 'We will check that the service area, project types, weekly capacity, and follow-up coverage match the pilot. If your team cannot respond reliably yet, more lead volume may not help.'],
       ['Does a lead guarantee a roofing job?', 'No. A lead is an opportunity to contact a homeowner. Your speed to respond, pricing, schedule, estimate, and close process affect whether it becomes a job.'],
+      ['What is included in lead supply?', 'The pilot scope lists delivery and agreed reporting. Ad management, CRM implementation, call answering, and sales consulting are separate unless they are explicitly included in a written scope.'],
       ['Can I add marketing or follow-up help?', 'Yes. Lead supply can stand on its own. Call handling, CRM follow-up, and visibility support can be scoped separately when they solve a real bottleneck.'],
     ],
     cta: 'Discuss a Roofing Lead Pilot',
     secondaryCta: 'See the pilot terms',
     secondaryHref: '#lead-terms',
-    proof: 'Built for roofers who want clear lead criteria, a small first test, and reporting tied to what happens after delivery.',
+    proof: 'Best fit: roofers with a defined service area, capacity for new projects, and a reliable way to contact inquiries promptly.'
     bottomHeadline: 'Start with a defined roofing lead pilot.',
     bottomDescription: 'We will review the service area, lead criteria, source, price, and follow-up capacity with you. You can evaluate the written terms before deciding whether to start.',
   },
