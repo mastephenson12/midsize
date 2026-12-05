@@ -95,6 +95,38 @@ const serviceFunnels = {
     cta: 'Request a Review Automation Plan',
     proof: 'Best fit: roofers who complete good work but do not consistently turn it into online trust.',
   },
+  '/services/pay-per-lead-for-roofers': {
+    eyebrow: 'Pay-per-lead roofing inquiries',
+    title: 'Explore a Pay-Per-Lead Model for Your Roofing Company',
+    description:
+      'Start with roofing leads and clear unit economics. Before a pilot begins, agree on the service area, lead definition, price, delivery, and how duplicate or invalid inquiries are handled.',
+    canonical: 'https://www.midsizeai.com/services/pay-per-lead-for-roofers',
+    pain: 'You want more roofing opportunities and a clear way to evaluate the cost of each inquiry before committing to a broader marketing program.',
+    promise: 'We map the lead source and terms with you first, then use a small pilot to see whether the inquiries fit your service area, project mix, and follow-up capacity.',
+    bullets: [
+      'Start with roofing and the service areas your crews can cover',
+      'Review the lead source, delivery format, and qualification fields before launch',
+      'Agree in writing on price, billable criteria, duplicates, invalid inquiries, and exclusivity',
+      'Track valid inquiries, contact attempts, appointments, and outcomes before deciding what to scale',
+    ],
+    workflow: [
+      ['Choose one narrow starting point', 'Set the geography, roofing project types, homeowner criteria, and weekly capacity the pilot should serve.'],
+      ['Agree on the lead rules', 'Review a sample and document the source, price, what counts as billable, delivery timing, exclusivity, and the process for duplicate or invalid inquiries.'],
+      ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Refine the process from real data before increasing volume.'],
+    ],
+    details: [
+      ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, consent/source, duplicates, and invalid submissions.'],
+      ['Is the lead exclusive?', 'Exclusivity depends on the source and pilot terms. We will state whether an inquiry is shared or exclusive before you commit.'],
+      ['Does a lead guarantee a roofing job?', 'No. A lead is an opportunity to contact a homeowner. Your speed to respond, pricing, schedule, estimate, and close process affect whether it becomes a job.'],
+      ['Can I add marketing or follow-up help?', 'Yes. Lead supply can stand on its own. Call handling, CRM follow-up, and visibility support can be scoped separately when they solve a real bottleneck.'],
+    ],
+    cta: 'Discuss a Roofing Lead Pilot',
+    secondaryCta: 'See the pilot terms',
+    secondaryHref: '#lead-terms',
+    proof: 'Built for roofers who want clear lead criteria, a small first test, and reporting tied to what happens after delivery.',
+    bottomHeadline: 'Start with a defined roofing lead pilot.',
+    bottomDescription: 'We will review the service area, lead criteria, source, price, and follow-up capacity with you. You can evaluate the written terms before deciding whether to start.',
+  },
 };
 
 const serviceLinks = Object.entries(serviceFunnels).map(([path, service]) => ({ path, label: service.eyebrow.replace(' for roofing companies', '').replace(' for roofers', '') }));
@@ -155,7 +187,7 @@ function RooferServiceFunnel() {
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">{service.description}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a className="rounded-xl bg-amber-400 px-7 py-4 text-center font-bold text-slate-950 transition hover:bg-amber-300" href={reviewUrl}>{service.cta}</a>
-                <a className="rounded-xl border border-slate-700 bg-slate-900 px-7 py-4 text-center font-bold text-white transition hover:border-slate-500" href="/resources/roofing-after-hours-call-script/">Get the Free Call Script</a>
+                <a className="rounded-xl border border-slate-700 bg-slate-900 px-7 py-4 text-center font-bold text-white transition hover:border-slate-500" href={service.secondaryHref || '/resources/roofing-after-hours-call-script/'}>{service.secondaryCta || 'Get the Free Call Script'}</a>
               </div>
               <p className="mt-4 text-sm text-slate-500">{service.proof}</p><p className="mt-4 text-sm text-slate-400">An inquiry requests a conversation. Scope, price, usage limits, and start date are agreed before payment. <a className="underline text-amber-300" href="/clients/what-to-expect/">See each step of working with us.</a></p>
             </div>
@@ -183,6 +215,15 @@ function RooferServiceFunnel() {
           </div>
         </section>
 
+        {service.details && <section id="lead-terms" className="border-y border-slate-900 bg-slate-950 px-6 py-16">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Clear terms before the pilot</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">A simple model should be easy to explain.</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">The lead source, price, delivery, and quality rules are written down before launch. No lead volume, booked-job, or revenue guarantee is implied.</p>
+            <dl className="mt-8 grid gap-4 md:grid-cols-2">{service.details.map(([question, answer]) => <div key={question} className="rounded-2xl border border-slate-800 bg-slate-900 p-6"><dt className="font-bold text-white">{question}</dt><dd className="mt-2 leading-relaxed text-slate-400">{answer}</dd></div>)}</dl>
+          </div>
+        </section>}
+
         <section className="border-y border-slate-900 bg-slate-900/35 px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">How the service gets built</p>
@@ -202,8 +243,8 @@ function RooferServiceFunnel() {
         <section className="px-6 py-16">
           <div className="mx-auto max-w-5xl rounded-3xl border border-amber-400/25 bg-amber-400/10 p-8 text-center sm:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Free workflow review</p>
-            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">See the service mapped to your roofing company before you buy.</h2>
-            <p className="mx-auto mt-5 max-w-3xl leading-relaxed text-slate-300">We look at your current intake, follow-up, and handoff path, then recommend the smallest workflow that can create a measurable improvement.</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">{service.bottomHeadline || 'See the service mapped to your roofing company before you buy.'}</h2>
+            <p className="mx-auto mt-5 max-w-3xl leading-relaxed text-slate-300">{service.bottomDescription || 'We look at your current intake, follow-up, and handoff path, then recommend the smallest workflow that can create a measurable improvement.'}</p>
             <a className="mt-8 inline-flex rounded-xl bg-amber-400 px-8 py-4 font-bold text-slate-950 transition hover:bg-amber-300" href={reviewUrl}>{service.cta} →</a>
           </div>
         </section>
