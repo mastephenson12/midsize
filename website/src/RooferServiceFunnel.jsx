@@ -101,7 +101,7 @@ const serviceFunnels = {
     description:
       'Start with roofing leads and clear unit economics. Before a pilot begins, agree on the service area, lead definition, price, delivery, and how duplicate or invalid inquiries are handled.',
     canonical: 'https://www.midsizeai.com/services/pay-per-lead-for-roofers',
-    pain: 'You want more roofing opportunities and a clear way to evaluate the cost of each inquiry. The pilot also needs a clear service area, jobs you want, and a team that can follow up promptly.'
+    pain: 'You want more roofing opportunities and a clear way to evaluate the cost of each inquiry. The pilot also needs a clear service area, jobs you want, and a team that can follow up promptly.',
     promise: 'We map the lead source and terms with you first, then use a small pilot to see whether the inquiries fit your service area, project mix, and follow-up capacity.',
     bullets: [
       'Start with roofing and the service areas your crews can cover',
