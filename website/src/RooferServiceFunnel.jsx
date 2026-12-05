@@ -125,7 +125,7 @@ const serviceFunnels = {
     cta: 'Discuss a Roofing Lead Pilot',
     secondaryCta: 'See the pilot terms',
     secondaryHref: '#lead-terms',
-    proof: 'Best fit: roofers with a defined service area, capacity for new projects, and a reliable way to contact inquiries promptly.'
+    proof: 'Best fit: roofers with a defined service area, capacity for new projects, and a reliable way to contact inquiries promptly.',
     bottomHeadline: 'Start with a defined roofing lead pilot.',
     bottomDescription: 'We will review the service area, lead criteria, source, price, and follow-up capacity with you. You can evaluate the written terms before deciding whether to start.',
   },
