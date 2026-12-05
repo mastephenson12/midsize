@@ -111,7 +111,7 @@ const serviceFunnels = {
     ],
     workflow: [
       ['Choose one narrow starting point', 'Set the geography, roofing project types, homeowner criteria, and weekly capacity the pilot should serve.'],
-      ['Agree on the lead rules', 'Review a sample and document the source, price, what counts as billable, delivery timing, exclusivity, and the process for duplicate or invalid inquiries.'],
+      ['Agree on the lead rules', 'Review a sample and document the source, first roofer partner, price, billable criteria, delivery timing, routing method, exclusivity, and the process for duplicate or invalid inquiries. Confirm whether leads are routed to the best-fit offer or shared among partners in rotation.'],
       ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Keep the scope small, review the results, and refine the process before increasing volume.'],
     ],
     details: [
