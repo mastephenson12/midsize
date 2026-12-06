@@ -11,6 +11,7 @@ const server = await createServer({
 });
 try {
   const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const serviceTemplate = await readFile(new URL('../dist/roofers.html', import.meta.url), 'utf8');
   for (const [file, component, page] of [
     ['index.html', '/src/App.jsx', 'home'],
     ['roofers.html', '/src/RoofingApp.jsx', 'roofers'],
@@ -26,6 +27,23 @@ try {
     await writeFile(path, html.replace(placeholder, () => `<div id="root" data-prerender="${page}">${markup}</div>`));
     console.log(`Prerendered ${file}: ${markup.length} characters`);
   }
+  // Serve the actual offer to crawlers and visitors before JavaScript runs.
+  const servicePath = '/services/pay-per-lead-for-roofers';
+  const { default: ServicePage, serviceFunnels } = await server.ssrLoadModule('/src/RooferServiceFunnel.jsx');
+  const service = serviceFunnels[servicePath];
+  const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const title = `${service.eyebrow.replace(/\b\w/g, (char) => char.toUpperCase())} | MidSize AI`;
+  const markup = renderToString(React.createElement(ServicePage, { path: servicePath }));
+  const schema = { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, url: service.canonical, provider: { '@type': 'Organization', name: 'MidSize AI', url: 'https://www.midsizeai.com/' } };
+  const html = serviceTemplate
+    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${escape(service.description)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, () => `<link rel="canonical" href="${service.canonical}" />`)
+    .replace(/<meta property="og:(title|description|url)" content="[^"]*" \/>/g, (tag, key) => `<meta property="og:${key}" content="${escape({ title, description: service.description, url: service.canonical }[key])}" />`)
+    .replace(/<script type="application\/ld\+json">.*?<\/script>/s, () => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-prerender="ppl">${markup}</div>`);
+  await writeFile(new URL('../dist/pay-per-lead-for-roofers.html', import.meta.url), html);
+  console.log(`Prerendered pay-per-lead-for-roofers.html: ${markup.length} characters`);
 } finally {
   await server.close();
 }

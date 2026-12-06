@@ -32,7 +32,8 @@ const page = (
 // when the requested component matches the build-time page; otherwise mount it.
 const isHomePage = !isSamanthaDemoPath && !isAuditPath && !isCalculatorPath && !isRooferServicePath && !isRoofingDomain
 const isRoofersPage = !isSamanthaDemoPath && !isAuditPath && !isCalculatorPath && isRoofingDomain && !isRooferServicePath
-if ((root.dataset.prerender === 'demo' && isSamanthaDemoPath) ||
+if ((root.dataset.prerender === 'ppl' && normalizedPath === '/services/pay-per-lead-for-roofers') ||
+    (root.dataset.prerender === 'demo' && isSamanthaDemoPath) ||
     (root.dataset.prerender === 'home' && isHomePage) ||
     (root.dataset.prerender === 'roofers' && isRoofersPage)) {
   hydrateRoot(root, page)
