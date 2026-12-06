@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://midsizeai.com/schemas/roofer-lead-event.v1.json",
+  "title": "MidSizeAI Roofer Lead Event",
+  "description": "Versioned, minimal lead handoff contract for single-recipient roofing lead distribution and CRM status updates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "lead",
+    "distribution",
+    "permissions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 100
+    },
+    "event_type": {
+      "enum": [
+        "lead.created",
+        "lead.assigned",
+        "lead.delivered",
+        "lead.status_changed",
+        "lead.returned"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lead_id",
+        "source",
+        "service",
+        "request_type",
+        "submitted_at"
+      ],
+      "properties": {
+        "lead_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "service": {
+          "const": "roofing"
+        },
+        "request_type": {
+          "enum": [
+            "repair",
+            "replacement",
+            "inspection",
+            "storm_damage",
+            "other"
+          ]
+        },
+        "roof_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "timeline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "urgency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "homeowner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "zip"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email",
+              "maxLength": 254
+            },
+            "phone": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 40
+            },
+            "zip": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 12
+            },
+            "street_address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_review",
+            "eligible",
+            "assigned",
+            "delivered",
+            "returned",
+            "closed"
+          ]
+        },
+        "method": {
+          "enum": [
+            "highest_bid",
+            "round_robin",
+            "manual"
+          ]
+        },
+        "recipient_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "recipient_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "assigned_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "delivered_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "delivery_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "share_with_assigned_roofer",
+        "contact_method",
+        "consent_text",
+        "consent_version",
+        "consented_at"
+      ],
+      "properties": {
+        "share_with_assigned_roofer": {
+          "type": "boolean"
+        },
+        "contact_method": {
+          "enum": [
+            "email",
+            "phone",
+            "text",
+            "none"
+          ]
+        },
+        "email_contact": {
+          "type": "boolean"
+        },
+        "phone_contact": {
+          "type": "boolean"
+        },
+        "text_contact": {
+          "type": "boolean"
+        },
+        "consent_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "consent_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "consented_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "contacted",
+            "appointment_booked",
+            "estimate_sent",
+            "won",
+            "lost",
+            "invalid",
+            "duplicate",
+            "unreachable"
+          ]
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        },
+        "external_crm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "external_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        }
+      }
+    }
+  }
+}
