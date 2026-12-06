@@ -106,17 +106,23 @@ const serviceFunnels = {
     bullets: [
       'Start with roofing and the service areas your crews can cover',
       'Review the lead source, delivery format, and qualification fields before launch',
-      'Agree in writing on price, billable criteria, duplicates, invalid inquiries, and exclusivity',
+      'Agree in writing on price, billable criteria, duplicates, invalid inquiries, and single-recipient routing',
       'Track valid inquiries, contact attempts, appointments, and outcomes before deciding what to scale',
     ],
     workflow: [
       ['Choose one narrow starting point', 'Set the geography, roofing project types, homeowner criteria, and weekly capacity the pilot should serve.'],
-      ['Agree on the lead rules', 'Review a sample and document the source, first roofer partner, price, billable criteria, delivery timing, routing method, exclusivity, and the process for duplicate or invalid inquiries. Confirm whether leads are routed to the best-fit offer or shared among partners in rotation.'],
+      ['Agree on the lead rules', 'Review a sample and document the source, first roofer partner, price, billable criteria, delivery timing, and duplicate or invalid inquiry rules. Each lead goes to one contractor using the agreed highest-bid or round-robin routing.'],
       ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Keep the scope small, review the results, and refine the process before increasing volume.'],
     ],
+    growthPath: [
+      ['Start with a focused lead pilot', 'Begin with one roofing market, project type, and capacity limit. Agree on lead criteria and routing before delivery.'],
+      ['Review real performance', 'Track contact rate, appointments, outcomes, and lead fit. Use the results and the roofer’s follow-up capacity to decide whether the next stage makes sense.'],
+      ['Build a branded growth program', 'For a proven fit, scope dedicated branded acquisition and follow-up as a separate managed service with its own budget and written deliverables.'],
+    ],
+    growthPathNote: 'If a branded campaign creates out-of-area inquiries, routing those inquiries elsewhere depends on the lead source terms and the homeowner disclosures. Any eligible overflow still goes to one contractor under the agreed routing method.',
     details: [
       ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, lead source and available contact-permission details, duplicates, and invalid submissions.'],
-      ['Is the lead exclusive?', 'Exclusivity depends on the source and pilot terms. We will state whether an inquiry is shared or exclusive before you commit.'],
+      ['How are roofing leads routed?', 'Each inquiry is delivered to one roofer, not sold to multiple contractors. Routing is agreed before launch: highest bid or round robin.'],
       ['Is a pilot a fit for my company?', 'We will check that the service area, project types, weekly capacity, and follow-up coverage match the pilot. If your team cannot respond reliably yet, more lead volume may not help.'],
       ['Does a lead guarantee a roofing job?', 'No. A lead is an opportunity to contact a homeowner. Your speed to respond, pricing, schedule, estimate, and close process affect whether it becomes a job.'],
       ['What is included in lead supply?', 'The pilot scope lists delivery and agreed reporting. Ad management, CRM implementation, call answering, and sales consulting are separate unless they are explicitly included in a written scope.'],
@@ -221,8 +227,18 @@ function RooferServiceFunnel() {
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Clear terms before the pilot</p>
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">A simple model should be easy to explain.</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">The lead source, price, delivery, and quality rules are written down before launch. No lead volume, booked-job, or revenue guarantee is implied.</p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">The lead source, price, delivery, quality rules, and single-recipient routing are written down before launch. No lead volume, booked-job, or revenue guarantee is implied.</p>
             <dl className="mt-8 grid gap-4 md:grid-cols-2">{service.details.map(([question, answer]) => <div key={question} className="rounded-2xl border border-slate-800 bg-slate-900 p-6"><dt className="font-bold text-white">{question}</dt><dd className="mt-2 leading-relaxed text-slate-400">{answer}</dd></div>)}</dl>
+          </div>
+        </section>}
+
+        {service.growthPath && <section className="border-y border-slate-900 bg-slate-950 px-6 py-16">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">The MidSizeAI growth path</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">Start with leads. Earn the next stage with evidence.</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">The pilot builds a clear picture of demand, lead quality, service capacity, and follow-up. When the numbers and operating fit support it, the relationship can grow into a dedicated branded acquisition and follow-up program.</p>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">{service.growthPath.map(([title, body], index) => <article key={title} className="rounded-2xl border border-slate-800 bg-slate-900 p-6"><span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 font-extrabold text-slate-950">{index + 1}</span><h3 className="mt-4 text-xl font-bold text-white">{title}</h3><p className="mt-3 leading-relaxed text-slate-400">{body}</p></article>)}</div>
+            <p className="mt-5 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-sm leading-relaxed text-slate-400">{service.growthPathNote}</p>
           </div>
         </section>}
 
