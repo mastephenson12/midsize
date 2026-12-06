@@ -152,8 +152,8 @@ function setMeta(service) {
   canonical.href = service.canonical;
 }
 
-function RooferServiceFunnel() {
-  const normalizedPath = window.location.pathname.replace(/\/$/, '');
+function RooferServiceFunnel({ path } = {}) {
+  const normalizedPath = (path ?? window.location.pathname).replace(/\/$/, '');
   const service = serviceFunnels[normalizedPath] || serviceFunnels['/services/ai-receptionist-for-roofers'];
 
   useEffect(() => {
@@ -267,3 +267,5 @@ function RooferServiceFunnel() {
 }
 
 export default RooferServiceFunnel;
+
+export { serviceFunnels };
