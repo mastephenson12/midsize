@@ -71,11 +71,11 @@
   "rewrites": [
     {
       "source": "/services/pay-per-lead-for-roofers",
-      "destination": "/pay-per-lead-for-roofers.html"
+      "destination": "/pay-per-lead-for-roofers"
     },
     {
       "source": "/services/pay-per-lead-for-roofers/",
-      "destination": "/pay-per-lead-for-roofers.html"
+      "destination": "/pay-per-lead-for-roofers"
     },
     {
       "source": "/samantha-demo",
@@ -186,3 +186,4 @@
     }
   ]
 }
+
