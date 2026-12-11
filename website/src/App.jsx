@@ -125,7 +125,7 @@ export default function App() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">A new way to work with MidSize AI</p>
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Roofing leads, with the rules clear before launch.</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Explore a pay-per-lead pilot built around a defined service area, written lead criteria, available follow-up capacity, and a measured first test. Lead supply can stand on its own; follow-up and automation are optional, separately scoped services.</p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Start with a focused pay-per-lead pilot. Each inquiry goes to one roofing contractor through the agreed highest-bid or round-robin routing. Once results and follow-up capacity show a fit, the next step can be a dedicated branded acquisition and follow-up program.</p>
             <p className="mt-3 text-sm text-slate-400">No promise of lead volume, booked jobs, or revenue. Review the source, price, and duplicate or invalid lead policy before deciding.</p>
           </div>
           <a href="/services/pay-per-lead-for-roofers" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-slate-950 hover:bg-amber-300">Explore Pay-Per-Lead</a>
