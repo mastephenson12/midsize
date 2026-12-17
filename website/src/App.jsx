@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import HomeownerResources from './HomeownerResources.jsx';
 import GrowthAudit from './GrowthAudit.jsx';
+import RoofingLeadPilot from './RoofingLeadPilot.jsx';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('samantha');
@@ -42,8 +43,8 @@ export default function App() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <a href="#growth-audit" className="hidden md:inline-flex bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-3 rounded-lg text-sm">
-              Free Growth Audit
+            <a href="#roofing-lead-pilot" className="hidden md:inline-flex bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-3 rounded-lg text-sm">
+              Discuss a Lead Pilot
             </a>
             <button type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)} className="min-h-11 rounded-lg border border-slate-600 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
               {menuOpen ? 'Close menu' : 'Menu'}
@@ -78,36 +79,38 @@ export default function App() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-white">
-          On the roof? <br />
+          Roofing leads first. <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500">
-            Your next customer is calling.
+            Your growth support, under one roof.
           </span>
         </h1>
 
         <p className="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Help your roofing company answer calls, capture project details, and follow up on open estimates while your team is in the field. MidSize AI builds practical AI systems around your business and the tools you already use.
+          Explore a pay-per-lead roofing pilot built around your service area and project types. Add call answering, CRM follow-up, reputation and marketing support through MidSizeAI when your business needs them.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href="/samantha-demo"
+            href="#roofing-lead-pilot"
             className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition-all shadow-lg hover:shadow-amber-400/20"
           >
-            Explore the Samantha Demo
+            Discuss a Roofing Lead Pilot
           </a>
           <a
-            href="/missed-lead-calculator?utm_source=midsizeai.com&utm_medium=hero&utm_campaign=missed_leads"
+            href="#growth-system"
             className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-semibold px-8 py-4 rounded-xl border border-slate-800 text-base transition-all"
           >
-            Calculate My Missed Leads
+            Explore Supporting Services
           </a>
         </div>
         <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
-          <span>✓ Call coverage built around your team</span>
-          <span>✓ Estimate follow-up</span>
-          <span>✓ Clear human handoff</span>
+          <span>✓ Written lead criteria</span>
+          <span>✓ Agreed price and spending cap</span>
+          <span>✓ Optional growth services</span>
         </div>
       </header>
+
+      <RoofingLeadPilot />
 
       <section id="audiences" className="border-t border-slate-800 px-6 py-12">
         <div className="mx-auto max-w-5xl rounded-3xl border border-amber-400/25 bg-slate-900 p-7 sm:p-10">
@@ -344,3 +347,4 @@ export default function App() {
     </div>
   );
 }
+
