@@ -111,7 +111,7 @@ const serviceFunnels = {
     ],
     workflow: [
       ['Choose one narrow starting point', 'Set the geography, roofing project types, homeowner criteria, and weekly capacity the pilot should serve.'],
-      ['Agree on the lead rules', 'Review a sample and document the source, first roofer partner, price, billable criteria, delivery timing, and duplicate or invalid inquiry rules. Each lead goes to one contractor using the agreed highest-bid or round-robin routing.'],
+      ['Agree on the lead rules', 'Review a sample and document the source, first roofer partner, price, billable criteria, delivery timing, and duplicate or invalid inquiry rules. The proposed pilot uses one contractor per inquiry; any highest-bid or round-robin option requires supported implementation, testing and written agreement before launch.'],
       ['Run a measured pilot', 'Track lead fit and your team’s response through to appointment and outcome. Keep the scope small, review the results, and refine the process before increasing volume.'],
     ],
     growthPath: [
@@ -122,7 +122,7 @@ const serviceFunnels = {
     growthPathNote: 'If a branded campaign creates out-of-area inquiries, routing those inquiries elsewhere depends on the lead source terms and the homeowner disclosures. Any eligible overflow still goes to one contractor under the agreed routing method.',
     details: [
       ['What counts as a lead?', 'We define the billable inquiry with you before launch. The written criteria should cover contact details, project type, service-area fit, lead source and available contact-permission details, duplicates, and invalid submissions.'],
-      ['How are roofing leads routed?', 'Each inquiry is delivered to one roofer, not sold to multiple contractors. Routing is agreed before launch: highest bid or round robin.'],
+      ['How are roofing leads routed?', 'The proposed pilot is designed for one roofer per inquiry. Delivery is not active or verified here. Highest-bid or round-robin routing may be considered only after implementation, testing and written agreement.'],
       ['Is a pilot a fit for my company?', 'We will check that the service area, project types, weekly capacity, and follow-up coverage match the pilot. If your team cannot respond reliably yet, more lead volume may not help.'],
       ['Does a lead guarantee a roofing job?', 'No. A lead is an opportunity to contact a homeowner. Your speed to respond, pricing, schedule, estimate, and close process affect whether it becomes a job.'],
       ['What is included in lead supply?', 'The pilot scope lists delivery and agreed reporting. Ad management, CRM implementation, call answering, and sales consulting are separate unless they are explicitly included in a written scope.'],
