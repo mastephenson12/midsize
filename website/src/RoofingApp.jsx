@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import RoofingLeadPilot from './RoofingLeadPilot.jsx';
 
 const ESTIMATOR_URL = 'https://estimator.midsizeai.com';
 const APPLICATION_URL = 'https://apply.midsizeai.com/application';
@@ -78,8 +79,8 @@ function RoofingMissedLeadEstimate() {
 
 function RoofingApp() {
   useEffect(() => {
-    document.title = 'AI Call Answering and Lead Follow-Up for Roofers | MidSize AI';
-    const description = 'Help your roofing company answer more calls, respond faster, qualify homeowners, and book inspections with a focused AI workflow built around your team.';
+    document.title = 'Pay-Per-Lead Roofing Pilots and Growth Support | MidSize AI';
+    const description = 'Explore a roofing lead pilot with written lead criteria, pricing and spending limits. Add call answering, follow-up and growth support as needed.';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
     meta.content = description;
@@ -105,7 +106,7 @@ function RoofingApp() {
             <a className="hidden text-slate-400 transition hover:text-white xl:block" href="/lead-recovery/">Lead Recovery</a>
             <a className="hidden text-slate-400 transition hover:text-white lg:block" href="#services">Services</a>
             <a className="hidden text-slate-400 transition hover:text-white lg:block" href="#how-it-works">How It Works</a>
-            <a className="rounded-lg bg-amber-400 px-4 py-2 font-bold text-slate-950 transition hover:bg-amber-300" href="/services/ai-receptionist-for-roofers">Explore Call Answering</a>
+            <a className="rounded-lg bg-amber-400 px-4 py-2 font-bold text-slate-950 transition hover:bg-amber-300" href="#roofing-lead-pilot">Discuss a Lead Pilot</a>
           </div>
         </div>
         <div className="mx-auto max-w-7xl pt-2 text-center md:hidden">
@@ -118,18 +119,19 @@ function RoofingApp() {
           <div className="relative mx-auto max-w-6xl text-center">
             <p className="mb-6 text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">MidSize AI for Roofing Companies</p>
             <h1 className="mx-auto max-w-5xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              You’re on the roof. <span className="bg-gradient-to-r from-amber-400 to-yellow-300 bg-clip-text text-transparent">Your next customer is calling.</span>
+              Roofing leads first. <span className="bg-gradient-to-r from-amber-400 to-yellow-300 bg-clip-text text-transparent">Your growth support, under one roof.</span>
             </h1>
-            <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">Answer missed and after-hours calls, capture the right project details, and move qualified homeowners toward the next step—without adding another full-time office role or replacing the systems your team already uses.</p>
+            <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">Start with a pay-per-lead pilot for your service area and roofing project types. Keep call handling, CRM follow-up, reputation and marketing support available through the same company.</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a href="/services/ai-receptionist-for-roofers" className="w-full rounded-xl bg-amber-400 px-8 py-4 font-bold text-slate-950 transition hover:bg-amber-300 sm:w-auto">Explore AI Call Answering</a>
-              <a href="#follow-up-example" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-8 py-4 font-bold text-white transition hover:border-slate-500 hover:bg-slate-800 sm:w-auto">Need Estimate Follow-Up?</a>
+              <a href="#roofing-lead-pilot" className="w-full rounded-xl bg-amber-400 px-8 py-4 font-bold text-slate-950 transition hover:bg-amber-300 sm:w-auto">Discuss a Roofing Lead Pilot</a>
+              <a href="#services" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-8 py-4 font-bold text-white transition hover:border-slate-500 hover:bg-slate-800 sm:w-auto">Explore Supporting Services</a>
             </div>
-            <p className="mt-4 text-sm text-slate-400">Call answering and estimate follow-up are separate services. Choose the help your team needs.</p>
+            <p className="mt-4 text-sm text-slate-400">Lead supply can stand on its own. Additional services are optional and scoped separately.</p>
             <p className="mt-4 text-sm"><a className="text-amber-300 underline" href="/clients/what-to-expect/">What happens after I inquire?</a></p>
             <a href="#missed-lead-estimate" className="mt-5 inline-block text-sm text-slate-300 underline underline-offset-4 hover:text-white">Just exploring? Try the free missed-lead calculator.</a>
           </div>
         </header>
+        <RoofingLeadPilot />
         <section id="follow-up-example" aria-labelledby="follow-up-example-title" className="scroll-mt-28 border-t border-amber-400/20 bg-slate-900/50 px-6 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">See what your team gets</p>
@@ -209,3 +211,4 @@ function RoofingApp() {
 }
 
 export default RoofingApp;
+
