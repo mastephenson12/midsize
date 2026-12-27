@@ -1,11 +1,22 @@
-import React, { useState, useRef } from 'react';
-import { categories, choices, scoreAudit } from './growthAudit.js';
+import React, { useState } from 'react';
+import { categories, choices, scoreAudit, formatAuditPlan } from './growthAudit.js';
 
 export default function GrowthAudit() {
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
-  const resultRef = useRef(null);
   const count = Object.keys(answers).length;
+  function downloadPlan() {
+    const plan = formatAuditPlan(answers);
+    if (!plan) return;
+    const url = URL.createObjectURL(new Blob([plan], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'midsize-growth-action-plan.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   function submit(event) {
     event.preventDefault();
     const next = scoreAudit(answers);
@@ -39,7 +50,7 @@ export default function GrowthAudit() {
           <p aria-live="polite" className="text-sm text-slate-300">{count} of 10 questions answered</p>
           <button type="submit" disabled={count !== 10} className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 disabled:opacity-50">See My Growth Score</button>
         </form>
-        {result && <div ref={resultRef} aria-live="polite" className="mt-8 rounded-3xl border border-amber-400/30 bg-slate-900 p-6 sm:p-9">
+        {result && <div aria-live="polite" className="mt-8 rounded-3xl border border-amber-400/30 bg-slate-900 p-6 sm:p-9">
           <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Your growth readiness score</p>
           <p className="mt-2 text-5xl font-extrabold text-white">{result.score}<span className="text-xl text-slate-400"> / 100</span></p>
           <p className="mt-3 text-sm text-slate-300">Based on your own answers, with five equally weighted categories. This is a planning checklist, not an independent business rating or a revenue forecast.</p>
@@ -48,6 +59,8 @@ export default function GrowthAudit() {
           </div>
           <h3 className="mt-8 text-xl font-bold text-white">Your recommended next steps</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-slate-300">{result.actions.map(a => <li key={a}>{a}</li>)}</ol>
+          <p className="mt-6 text-sm text-slate-300">Keep your score, answers and next steps in a text file you can open on your phone or share with your team. No email required.</p>
+          <button type="button" onClick={downloadPlan} className="mt-4 rounded-xl border border-amber-400 px-6 py-3 font-bold text-amber-300 hover:bg-amber-400/10">Download My Action Plan</button>
           <p className="mt-6 text-sm text-slate-300">Want help putting these steps into practice? Request a free workflow review. Your answers stay on this page and are not sent to the application.</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a href="https://apply.midsizeai.com/application?utm_source=midsizeai.com&utm_medium=growth_audit&utm_campaign=workflow_audit&utm_content=result" className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950">Request My Free Growth Review</a>
