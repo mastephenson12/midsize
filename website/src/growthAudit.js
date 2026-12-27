@@ -33,3 +33,30 @@ export function scoreAudit(answers) {
   const actions = results.flatMap(c => c.actions).sort((a,b) => a.value-b.value).slice(0,3).map(a => a.text);
   return { score, categories: results, actions: actions.length ? actions : ['Keep tracking qualified inquiries and booked appointments to identify the next improvement.'] };
 }
+
+export function formatAuditPlan(answers) {
+  const result = scoreAudit(answers);
+  if (!result) return null;
+  return [
+    'MidSize AI — My Growth Action Plan',
+    'https://www.midsizeai.com/#growth-audit',
+    '',
+    `Growth readiness score: ${result.score}/100`,
+    'Based on your own answers, with five equally weighted categories. This is a planning checklist, not an independent business rating or a revenue forecast.',
+    '',
+    'MY CATEGORY SCORES AND ANSWERS',
+    ...categories.flatMap(category => [
+      '',
+      `${category.title}: ${result.categories.find(c => c.id === category.id).score}/100`,
+      ...category.questions.map(([question], i) => `${question}\nAnswer: ${choices.find(([value]) => value === answers[category.id + '-' + i])[1]}`),
+    ]),
+    '',
+    'MY RECOMMENDED NEXT STEPS',
+    ...result.actions.map((action, i) => `${i + 1}. ${action}`),
+    '',
+    'Want help putting these steps into practice? Request a free workflow review:',
+    'https://apply.midsizeai.com/application?utm_source=midsizeai.com&utm_medium=growth_audit&utm_campaign=workflow_audit&utm_content=download',
+    'Your answers are not sent to the application. Share this plan yourself if you choose.',
+    '',
+  ].join('\n');
+}
