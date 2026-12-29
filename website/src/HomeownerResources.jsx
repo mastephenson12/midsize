@@ -104,7 +104,7 @@ const estimateLanguage = [
 
 export default function HomeownerResources() {
   return (
-    <section id="homeowner-tools" className="border-t border-slate-900 bg-slate-950 px-6 py-20">
+    <section id="homeowner-tools" className="scroll-mt-24 border-t border-slate-900 bg-slate-950 px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Free tools for homeowners</p>
