@@ -85,7 +85,7 @@ export default function App() {
         </h1>
 
         <p className="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Help your roofing company answer calls, capture project details, and follow up on open estimates while your team is in the field. MidSize AI builds practical AI systems around your business and the tools you already use.
+          AI can answer a call and gather the details while your team is in the field. A real person builds the relationship. MidSize AI helps you plan who owns the callback, when to return it, and how to follow up on open estimates using the tools you already use.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -105,7 +105,7 @@ export default function App() {
         <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
           <span>✓ Call coverage built around your team</span>
           <span>✓ Estimate follow-up</span>
-          <span>✓ Clear human handoff</span>
+          <span>✓ Real-person callback plan</span>
         </div>
       </header>
 
