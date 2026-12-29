@@ -2,68 +2,50 @@ import React, { useState } from 'react';
 import HomeownerResources from './HomeownerResources.jsx';
 import GrowthAudit from './GrowthAudit.jsx';
 
+const audienceNavigation = [
+  ['For Homeowners', '#homeowner-tools'],
+  ['For Roofers', '/roofers'],
+  ['Free Tools', '/resources/'],
+  ['Pricing', '/pricing/'],
+];
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('samantha');
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-400 selection:text-slate-950">
-      <div className="bg-amber-400 text-slate-950 text-center px-4 py-2 text-sm font-semibold">Explore our approved service packages and transparent starting prices: <a className="underline font-extrabold" href="https://www.midsizeai.com/pricing/">Services &amp; Pricing</a></div>
-      {/* Top Utility Bar */}
-      <div className="bg-amber-400/10 border-b border-amber-400/20 py-2 px-6 text-center text-xs text-amber-300 font-medium">
-        Homeowner looking for roofing estimate help?{' '}
-        <a
-          href="/estimate-decoder/"
-          className="underline hover:text-amber-200 font-bold ml-1"
-        >
-          Evaluate it free &rarr;
-        </a>
-      </div>
-
-      {/* Main Navigation */}
+      {/* Four direct navigation paths; both audiences can start from the hero. */}
       <nav aria-label="Main navigation" onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           setMenuOpen(false);
-          event.currentTarget.querySelector('button[aria-controls="site-menu"]').focus();
+          event.currentTarget.querySelector('button[aria-controls="site-menu"]')?.focus();
         }
-      }} className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-2">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <a href="/" aria-label="MidSize AI home" className="shrink-0 rounded-lg bg-white px-2 py-1">
-              <img
-                src="/midsizeai-header-672.png"
-                width={672}
-                height={140}
-                alt="MidSize AI — Smart AI solutions for home service businesses"
-                className="block w-[min(45vw,12rem)] sm:w-56 h-auto"
-              />
-            </a>
-            <span className="hidden lg:inline-flex text-xs bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-1 rounded-full font-mono">
-              Home Services
-            </span>
+      }} className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/95 px-4 py-2 backdrop-blur-md sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <a href="/" aria-label="MidSize AI home" className="shrink-0 rounded-lg bg-white px-2 py-1">
+            <img
+              src="/midsizeai-header-672.png"
+              width={672}
+              height={140}
+              alt="MidSize AI — Smart AI solutions for home service businesses"
+              className="block w-[min(45vw,12rem)] h-auto sm:w-56"
+            />
+          </a>
+          <div className="hidden items-center gap-2 md:flex">
+            {audienceNavigation.map(([label, href]) => (
+              <a key={href} href={href} className="min-h-11 rounded-lg px-3 py-3 text-sm font-semibold text-slate-100 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+                {label}
+              </a>
+            ))}
           </div>
-          <div className="flex items-center gap-3">
-            <a href="#growth-audit" className="hidden md:inline-flex bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-3 rounded-lg text-sm">
-              Free Growth Audit
-            </a>
-            <button type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)} className="min-h-11 rounded-lg border border-slate-600 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
-              {menuOpen ? 'Close menu' : 'Menu'}
-            </button>
-          </div>
+          <button type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)} className="min-h-11 rounded-lg border border-slate-600 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 md:hidden">
+            {menuOpen ? 'Close menu' : 'Menu'}
+          </button>
         </div>
-        <div id="site-menu" hidden={!menuOpen} className="mx-auto max-w-7xl max-h-[70vh] overflow-y-auto">
-          <div className="mt-3 grid gap-1 border-t border-slate-700 py-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ['Homeowner Tools', '#homeowner-tools'],
-              ['Roofer Services', '/roofers'],
-              ['Pay-Per-Lead for Roofers', '/services/pay-per-lead-for-roofers'],
-              ['Services & Pricing', '/pricing/'],
-              ['Roofing AI Guide', '/guides/ai-receptionist-for-roofing-companies/'],
-              ['Free Roofer Resources', '/resources/#contractors'],
-              ['Missed Lead Calculator', '/missed-lead-calculator'],
-              ['Call Coverage & Missed Leads', '#audiences'],
-              ['Request Free Growth Audit', 'https://apply.midsizeai.com/application?utm_source=midsizeai.com&utm_medium=navigation&utm_campaign=workflow_audit&utm_content=menu_cta'],
-            ].map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-4 py-3 text-sm font-semibold text-slate-100 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+        <div id="site-menu" hidden={!menuOpen} className="mx-auto max-h-[70vh] max-w-7xl overflow-y-auto md:hidden">
+          <div className="mt-3 grid gap-1 border-t border-slate-700 py-3">
+            {audienceNavigation.map(([label, href]) => (
+              <a key={href} href={href} onClick={() => setMenuOpen(false)} className="min-h-11 rounded-lg px-4 py-3 text-sm font-semibold text-slate-100 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
                 {label}
               </a>
             ))}
@@ -71,42 +53,50 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <header className="max-w-5xl mx-auto text-center px-6 pt-20 pb-16">
-        <div className="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-full px-4 py-1.5 text-xs text-amber-400 font-semibold mb-8">
-          Built for roofing company owners
+      {/* Choose an audience before scrolling through either journey. */}
+      <header className="mx-auto max-w-6xl px-4 pb-8 pt-7 sm:px-6 sm:pb-14 sm:pt-12">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">Better home service starts with trust</p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
+            Roofing help for <span className="text-amber-300">both sides of the job.</span>
+          </h1>
+          <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+            Free tools for informed homeowners. Practical AI call answering and human follow-up for roofing teams.
+          </p>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-white">
-          On the roof? <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500">
-            Your next customer is calling.
-          </span>
-        </h1>
+        <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-5 md:grid-cols-2">
+          <article aria-labelledby="homeowner-door-title" className="flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-400">For homeowners</p>
+            <h2 id="homeowner-door-title" className="mt-2 text-xl font-extrabold leading-tight text-white sm:text-3xl">I'm a homeowner</h2>
+            <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Understand your roof quote, compare written estimates and know which questions to ask before signing.
+            </p>
+            <a href="/estimate-decoder/" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-center text-sm font-bold text-slate-950 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:text-base">
+              Evaluate My Estimate
+            </a>
+            <a href="#homeowner-tools" className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+              Explore Free Homeowner Tools
+            </a>
+          </article>
 
-        <p className="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          AI can answer a call and gather the details while your team is in the field. A real person builds the relationship. MidSize AI helps you plan who owns the callback, when to return it, and how to follow up on open estimates using the tools you already use.
+          <article aria-labelledby="roofer-door-title" className="flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-400">For roofing companies</p>
+            <h2 id="roofer-door-title" className="mt-2 text-xl font-extrabold leading-tight text-white sm:text-3xl">I own a roofing company</h2>
+            <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-slate-300 sm:text-base">
+              AI can answer calls while you're in the field. A real person builds the relationship. Plan who calls back, when, and how to follow up on estimates.
+            </p>
+            <a href="/roofers" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-center text-sm font-bold text-slate-950 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:text-base">
+              Explore Roofer Services
+            </a>
+            <a href="/samantha-demo" className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+              See Samantha in Action
+            </a>
+          </article>
+        </div>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-slate-400">
+          Our two paths have one goal: help homeowners make informed decisions and help contractors respond clearly. MidSize AI does not sell roofing services.
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a
-            href="/samantha-demo"
-            className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition-all shadow-lg hover:shadow-amber-400/20"
-          >
-            Explore the Samantha Demo
-          </a>
-          <a
-            href="/missed-lead-calculator?utm_source=midsizeai.com&utm_medium=hero&utm_campaign=missed_leads"
-            className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-semibold px-8 py-4 rounded-xl border border-slate-800 text-base transition-all"
-          >
-            Calculate My Missed Leads
-          </a>
-        </div>
-        <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
-          <span>✓ Call coverage built around your team</span>
-          <span>✓ Estimate follow-up</span>
-          <span>✓ Real-person callback plan</span>
-        </div>
       </header>
 
       <section id="audiences" className="border-t border-slate-800 px-6 py-12">
@@ -115,6 +105,7 @@ export default function App() {
           <h2 className="mt-3 text-3xl font-extrabold text-white">What could missed leads mean for your roofing business?</h2>
           <p className="mt-4 leading-relaxed text-slate-300">Use your call volume, missed-lead rate, average job value, and close rate to explore the potential opportunity. Check the estimate against your records, lead quality, and capacity.</p>
           <a href="/missed-lead-calculator" className="mt-6 inline-flex rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300">Open the Missed Lead Calculator</a>
+          <p className="mt-4 text-sm text-slate-400"><a href="#growth-audit" className="font-semibold text-amber-300 underline">Take the free Growth Audit</a> · <a href="/resources/#contractors" className="font-semibold text-amber-300 underline">Free Roofer Resources</a></p>
           <p className="mt-4 text-sm text-slate-400">Practical AI systems for growing home-service teams, with dedicated services for roofing companies.</p>
           <a href="/services/ai-receptionist-for-roofers" className="mt-5 inline-flex font-bold text-amber-300 underline">Explore after-hours and field-time receptionist services</a>
         </div>
@@ -156,6 +147,7 @@ export default function App() {
           <div className="mt-8 text-center">
             <a href="#growth-audit" className="inline-flex rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300">Take My Free Growth Audit</a>
             <p className="mt-3 text-sm text-slate-400">Get an instant self-assessment and practical recommendations, with an optional workflow review.</p>
+            <a href="https://apply.midsizeai.com/application?utm_source=midsizeai.com&amp;utm_medium=navigation&amp;utm_campaign=workflow_audit&amp;utm_content=menu_cta" className="mt-3 inline-flex text-sm font-semibold text-amber-300 underline">Request a free workflow review</a>
           </div>
         </div>
       </section>
