@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import CallbackPlanner from './CallbackPlanner.jsx';
 
 const ESTIMATOR_URL = 'https://estimator.midsizeai.com';
 const APPLICATION_URL = 'https://apply.midsizeai.com/application';
@@ -122,7 +123,7 @@ function RoofingApp() {
             </h1>
             <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">Answer missed and after-hours calls, capture the right project details, and move qualified homeowners toward the next step—without adding another full-time office role or replacing the systems your team already uses.</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a href="/services/ai-receptionist-for-roofers" className="w-full rounded-xl bg-amber-400 px-8 py-4 font-bold text-slate-950 transition hover:bg-amber-300 sm:w-auto">Explore AI Call Answering</a>
+              <a href="#callback-plan" className="w-full rounded-xl bg-amber-400 px-8 py-4 font-bold text-slate-950 transition hover:bg-amber-300 sm:w-auto">See My Callback Plan</a>
               <a href="#follow-up-example" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-8 py-4 font-bold text-white transition hover:border-slate-500 hover:bg-slate-800 sm:w-auto">Need Estimate Follow-Up?</a>
             </div>
             <p className="mt-4 text-sm text-slate-400">Call answering and estimate follow-up are separate services. Choose the help your team needs.</p>
@@ -130,6 +131,7 @@ function RoofingApp() {
             <a href="#missed-lead-estimate" className="mt-5 inline-block text-sm text-slate-300 underline underline-offset-4 hover:text-white">Just exploring? Try the free missed-lead calculator.</a>
           </div>
         </header>
+        <CallbackPlanner />
         <section id="follow-up-example" aria-labelledby="follow-up-example-title" className="scroll-mt-28 border-t border-amber-400/20 bg-slate-900/50 px-6 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">See what your team gets</p>
